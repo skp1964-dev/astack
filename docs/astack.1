@@ -1,0 +1,158 @@
+.TH ASTACK 1 "December 2026" "astack 0.1.0" "User Commands"
+.SH NAME
+astack \- agent stack helper for AI-assisted development
+.SH SYNOPSIS
+.B astack
+[\fIOPTIONS\fR] \fICOMMAND\fR [\fIARGS\fR]
+.SH DESCRIPTION
+.B astack
+builds and queries the code knowledge graphs that AI coding agents use.
+It wraps CodeGraph, GitNexus, and Graphify behind one small command surface,
+so an agent does not have to choose between overlapping tools or re-discover
+repository structure with repeated grep and read calls.
+.PP
+The indexes are local build artifacts:
+.I .codegraph/
+(CodeGraph symbols and call paths),
+.I .gitnexus/
+(GitNexus execution flows), and
+.I graphify-out/
+(Graphify code and documentation graph).
+.SH COMMANDS
+.TP
+.B status
+Show tool versions, index presence, freshness, and the next useful command.
+Use \fB\-\-json\fR for machine-readable output.
+.TP
+.B index
+Build or refresh the indexes. All three layers run sequentially by default.
+Use \fB\-\-only\fR to select \fBcode\fR, \fBflows\fR, or \fBgraph\fR.
+.TP
+.B sync
+Refresh the indexes incrementally. Cheaper than a full index rebuild.
+.TP
+.B explore \fIQUERY\fR
+Explore symbols, source, and call paths with CodeGraph.
+.TP
+.B flows \fICONCEPT\fR
+Trace execution flows with GitNexus.
+.TP
+.B impact \fISYMBOL\fR
+Show the blast radius of a symbol across every available index.
+.TP
+.B changes [\fISCOPE\fR]
+Map uncommitted changes to indexed symbols and execution flows. Scopes:
+\fBunstaged\fR (default), \fBstaged\fR, \fBall\fR, \fBcompare\fR.
+.TP
+.B ask \fIQUESTION\fR
+Ask the Graphify architecture graph a question.
+.TP
+.B hubs
+List the most connected architectural nodes.
+.TP
+.B help [\fITOPIC\fR]
+Print the long-form guide, or one command section.
+.TP
+.B completions \fISHELL\fR
+Generate shell completions for bash, zsh, fish, powershell, or elvish.
+.SH OPTIONS
+.TP
+.B \-\-dry\-run
+Print the external commands instead of running them.
+.TP
+.B \-v, \-\-verbose
+Show each external command before it runs. Repeat for more detail.
+.TP
+.B \-\-no\-color
+Disable colored output. The NO_COLOR environment variable is also honored.
+.TP
+.B \-\-json
+Emit JSON where the command supports it.
+.TP
+.B \-h, \-\-help
+Print the compact command list.
+.TP
+.B \-V, \-\-version
+Print the version.
+.SH FILES
+.TP
+.I .astack.toml
+Optional project configuration. Tool binary overrides belong in the
+\fB[tools]\fR table. The file is discovered by walking up from the working
+directory.
+.TP
+.I .codegraph/
+CodeGraph index.
+.TP
+.I .gitnexus/
+GitNexus index.
+.TP
+.I graphify-out/
+Graphify graph, report, and visual map.
+.SH ENVIRONMENT
+.TP
+.B ASTACK_CODEGRAPH_BIN
+Override the CodeGraph executable.
+.TP
+.B ASTACK_GITNEXUS_BIN
+Override the GitNexus executable.
+.TP
+.B ASTACK_GRAPHIFY_BIN
+Override the Graphify executable.
+.TP
+.B NO_COLOR
+Disable colored output when set.
+.TP
+.B ASTACK_PAGER, PAGER
+Pager used by \fBastack help \-\-pager\fR.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Usage, configuration, or unexpected error.
+.TP
+.B 2
+An external tool failed.
+.TP
+.B 3
+Missing prerequisite: a tool is not installed, or an index has not been built.
+.PP
+Passthrough commands propagate the underlying tool's nonzero exit status.
+.SH EXAMPLES
+Build every index and check the result:
+.PP
+.nf
+.RS
+astack index
+astack status
+.RE
+.fi
+.PP
+Understand an unfamiliar area:
+.PP
+.nf
+.RS
+astack hubs
+astack explore "rate limiter"
+astack flows "login"
+astack ask "how does the retry policy reach the queue"
+.RE
+.fi
+.PP
+Change code safely:
+.PP
+.nf
+.RS
+astack impact validate_token
+astack changes
+.RE
+.fi
+.SH SEE ALSO
+.BR cargo (1),
+.BR git (1)
+.PP
+The full guide is available with \fBastack help\fR.
+.SH AUTHOR
+astack contributors.

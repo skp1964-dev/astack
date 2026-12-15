@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+	mkdir -p target/completions/bash target/completions/zsh target/completions/fish
+	./target/release/astack completions bash > target/completions/bash/astack
+	./target/release/astack completions zsh > target/completions/zsh/_astack
+	./target/release/astack completions fish > target/completions/fish/astack.fish
+
+override_dh_auto_test:
+	cargo test --locked
+
+override_dh_auto_install:
+	dh_install
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_auto_clean:
+	rm -rf target/completions

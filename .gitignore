@@ -1,0 +1,15 @@
+/target/
+/.codegraph/
+/.gitnexus/
+/graphify-out/
+/.env
+*.log
+.DS_Store
+
+# Debian build state
+/debian/.debhelper/
+/debian/astack/
+/debian/debhelper-build-stamp
+/debian/*.debhelper.log
+/debian/files
+/debian/*.substvars

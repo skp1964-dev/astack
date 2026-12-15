@@ -1,0 +1,5 @@
+target/release/astack usr/bin/
+docs/astack.1 usr/share/man/man1/
+target/completions/bash/astack usr/share/bash-completion/completions/
+target/completions/zsh/_astack usr/share/zsh/vendor-completions/
+target/completions/fish/astack.fish usr/share/fish/vendor_completions.d/

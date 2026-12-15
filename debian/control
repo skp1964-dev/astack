@@ -1,0 +1,19 @@
+Source: astack
+Section: utils
+Priority: optional
+Maintainer: skp <skp64prj+skp64-pvt01@gmail.com>
+Build-Depends: debhelper-compat (= 13), cargo, rustc
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: astack
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: git
+Description: agent stack helper for AI-assisted development
+ astack builds and queries the code knowledge graphs used by AI coding
+ agents. It wraps CodeGraph, GitNexus, and Graphify behind one small
+ command surface, with index health checks, blast-radius analysis, change
+ mapping, and a long-form guide.
+ .
+ The package contains the astack CLI, a manual page, and shell completions.

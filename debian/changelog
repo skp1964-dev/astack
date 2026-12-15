@@ -1,0 +1,5 @@
+astack (0.1.0) UNRELEASED; urgency=medium
+
+  * Initial Debian packaging for the astack CLI.
+
+ -- skp <skp64prj+skp64-pvt01@gmail.com>  Wed, 16 Dec 2026 01:54:31 +0800
